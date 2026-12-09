@@ -1,0 +1,797 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Demo de Atendente de WhatsApp</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+
+      :root {
+        --bg: #eef3f1;
+        --surface: #ffffff;
+        --surface-2: #e3ebe8;
+        --ink: #10201a;
+        --muted: #54665e;
+        --line: #d3ded9;
+        --brand: #128c7e;
+        --brand-strong: #075e54;
+        --accent: #25d366;
+        --accent-ink: #0a3d24;
+        --radius: 18px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0b141a;
+          --surface: #111b21;
+          --surface-2: #1a262e;
+          --ink: #e9edef;
+          --muted: #93a6ad;
+          --line: #26343d;
+          --brand: #00a884;
+          --brand-strong: #005c4b;
+          --accent: #25d366;
+          --accent-ink: #062e1c;
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- Hero ---------- */
+      .hero { padding: 56px 0 8px; }
+      .hero h1 {
+        font-size: clamp(1.9rem, 4.6vw, 3.1rem);
+        line-height: 1.12;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        margin: 0 0 16px;
+        max-width: 16em;
+      }
+      .hero h1 .hl { color: var(--brand); }
+      .hero p.lead {
+        font-size: clamp(1.02rem, 2vw, 1.2rem);
+        color: var(--muted);
+        max-width: 38em;
+        margin: 0 0 26px;
+      }
+      .hero-points { list-style: none; margin: 0 0 30px; padding: 0; display: grid; gap: 10px; }
+      .hero-points li { display: flex; gap: 10px; align-items: flex-start; font-weight: 600; }
+      .hero-points svg { flex: none; margin-top: 3px; }
+      .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+      .btn {
+        display: inline-flex; align-items: center; gap: 8px;
+        background: var(--brand-strong); color: #fff;
+        font: inherit; font-weight: 700; font-size: 1rem;
+        border: 0; border-radius: 999px; padding: 12px 24px;
+        cursor: pointer; text-decoration: none; min-height: 48px;
+      }
+      .btn:hover { background: var(--brand); }
+      .btn.ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--line); }
+      .btn.ghost:hover { border-color: var(--brand); color: var(--brand); }
+
+      /* ---------- Demo layout ---------- */
+      .demo { padding: 40px 0 8px; }
+      .demo-grid {
+        display: grid; gap: 28px;
+        grid-template-columns: 1fr;
+        align-items: start;
+      }
+      @media (min-width: 920px) {
+        .demo-grid { grid-template-columns: 400px 1fr; }
+      }
+
+      /* ---------- Phone ---------- */
+      .phone-col { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+      .phone {
+        --p-head: #075e54;
+        --p-chat: #ece5dd;
+        --p-in: #ffffff;
+        --p-out: #dcf8c6;
+        --p-ink: #111b21;
+        --p-sub: #d9fdd3;
+        --p-bar: #f0f0f0;
+        width: min(400px, 100%);
+        background: #0c0f0e;
+        border-radius: 46px;
+        padding: 10px;
+        box-shadow: 0 24px 60px rgba(4, 40, 32, 0.35), 0 4px 14px rgba(4, 40, 32, 0.25);
+      }
+      @media (prefers-color-scheme: dark) {
+        .phone {
+          --p-head: #1f2c34;
+          --p-chat: #0b141a;
+          --p-in: #1f2c34;
+          --p-out: #005c4b;
+          --p-ink: #e9edef;
+          --p-sub: #8696a0;
+          --p-bar: #1f2c34;
+        }
+      }
+      .screen {
+        border-radius: 38px; overflow: hidden;
+        display: flex; flex-direction: column;
+        height: min(660px, 78vh);
+        background: var(--p-chat);
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      }
+      .p-head {
+        background: var(--p-head); color: #fff;
+        display: flex; align-items: center; gap: 10px;
+        padding: 12px 14px 10px;
+        flex: none;
+      }
+      .avatar {
+        width: 40px; height: 40px; border-radius: 50%;
+        background: var(--accent); color: var(--accent-ink);
+        display: flex; align-items: center; justify-content: center;
+        font-weight: 800; font-size: 0.95rem; flex: none;
+        font-family: "Manrope", sans-serif;
+      }
+      .p-head .who { flex: 1; min-width: 0; }
+      .p-head .name { font-weight: 700; font-size: 1rem; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .p-head .status { font-size: 0.78rem; color: var(--p-sub); line-height: 1.2; }
+      .icon-btn {
+        background: transparent; border: 0; color: #fff; cursor: pointer;
+        width: 40px; height: 40px; border-radius: 50%;
+        display: flex; align-items: center; justify-content: center; flex: none;
+      }
+      .icon-btn:hover { background: rgba(255,255,255,0.14); }
+
+      .chat {
+        flex: 1; overflow-y: auto; padding: 14px 12px 8px;
+        display: flex; flex-direction: column; gap: 6px;
+        background-image: radial-gradient(rgba(0,0,0,0.055) 1px, transparent 1.4px);
+        background-size: 18px 18px;
+      }
+      @media (prefers-color-scheme: dark) {
+        .chat { background-image: radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1.4px); }
+      }
+      .day-pill {
+        align-self: center; background: var(--p-in); color: var(--p-ink);
+        opacity: 0.85; font-size: 0.72rem; font-weight: 600;
+        padding: 4px 12px; border-radius: 8px; margin-bottom: 6px;
+        box-shadow: 0 1px 1px rgba(0,0,0,0.12);
+      }
+      .msg {
+        max-width: 82%; padding: 7px 9px 5px; border-radius: 8px;
+        font-size: 0.92rem; line-height: 1.42; color: var(--p-ink);
+        box-shadow: 0 1px 1px rgba(0,0,0,0.13);
+        overflow-wrap: break-word;
+        animation: pop 0.18s ease-out;
+      }
+      @keyframes pop { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+      @media (prefers-reduced-motion: reduce) {
+        .msg { animation: none; }
+        html { scroll-behavior: auto; }
+      }
+      .msg.bot { background: var(--p-in); align-self: flex-start; border-top-left-radius: 0; }
+      .msg.user { background: var(--p-out); align-self: flex-end; border-top-right-radius: 0; }
+      .msg .meta { display: flex; justify-content: flex-end; align-items: center; gap: 3px; margin-top: 2px; }
+      .msg .time { font-size: 0.68rem; opacity: 0.55; }
+      .msg .ticks { color: #53bdeb; font-size: 0.68rem; letter-spacing: -2px; margin-right: 2px; }
+      .msg strong { font-weight: 700; }
+      .typing { display: inline-flex; gap: 4px; padding: 12px 14px; }
+      .typing span { width: 8px; height: 8px; border-radius: 50%; background: #9aa5a1; animation: blink 1.1s infinite; }
+      .typing span:nth-child(2) { animation-delay: 0.18s; }
+      .typing span:nth-child(3) { animation-delay: 0.36s; }
+      @keyframes blink { 0%, 80%, 100% { opacity: 0.3; } 40% { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { .typing span { animation: none; opacity: 0.7; } }
+
+      .chips {
+        flex: none; display: flex; gap: 8px; flex-wrap: wrap;
+        padding: 8px 12px 2px;
+      }
+      .chip {
+        font: inherit; font-size: 0.86rem; font-weight: 600;
+        background: var(--p-in); color: var(--brand);
+        border: 1.5px solid var(--brand); border-radius: 999px;
+        padding: 7px 14px; cursor: pointer; min-height: 38px;
+      }
+      @media (prefers-color-scheme: dark) { .chip { color: #4be3c3; border-color: #00a884; } }
+      .chip:hover { background: var(--brand); color: #fff; }
+
+      .p-bar {
+        flex: none; display: flex; align-items: center; gap: 8px;
+        padding: 8px 10px 12px;
+      }
+      .p-bar form { flex: 1; display: flex; }
+      .p-bar input {
+        flex: 1; width: 100%; border: 0; outline: none;
+        background: var(--p-in); color: var(--p-ink);
+        border-radius: 999px; padding: 11px 16px;
+        font: inherit; font-size: 0.95rem; min-height: 44px;
+      }
+      .send {
+        flex: none; width: 46px; height: 46px; border-radius: 50%;
+        background: #00a884; border: 0; cursor: pointer;
+        display: flex; align-items: center; justify-content: center;
+      }
+      .send:hover { background: #06cf9c; }
+      .phone-note { font-size: 0.85rem; color: var(--muted); text-align: center; max-width: 380px; margin: 0; }
+
+      /* ---------- Aside / bastidores ---------- */
+      .panel {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 20px 22px;
+      }
+      .panel h2 { font-size: 1.05rem; margin: 0 0 4px; font-weight: 800; }
+      .panel .sub { color: var(--muted); font-size: 0.9rem; margin: 0 0 16px; }
+      .live-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); margin-right: 7px; box-shadow: 0 0 0 3px rgba(37, 211, 102, 0.22); }
+      .kv { display: grid; grid-template-columns: 130px 1fr; gap: 6px 14px; font-size: 0.94rem; margin-bottom: 16px; }
+      .kv dt { color: var(--muted); font-weight: 600; }
+      .kv dd { margin: 0; font-weight: 700; }
+      .log { list-style: none; margin: 0; padding: 12px 0 0; border-top: 1px solid var(--line); display: grid; gap: 8px; font-size: 0.86rem; color: var(--muted); }
+      .log li b { color: var(--ink); font-weight: 700; }
+
+      .caps { margin-top: 28px; }
+      .caps h2 { font-size: 1.35rem; font-weight: 800; margin: 0 0 6px; letter-spacing: -0.01em; }
+      .caps > p { color: var(--muted); margin: 0 0 8px; }
+      .caps ul { list-style: none; margin: 0; padding: 0; }
+      .caps li { padding: 14px 2px; border-bottom: 1px solid var(--line); display: grid; gap: 2px; }
+      .caps li:last-child { border-bottom: 0; }
+      .caps li b { font-size: 1rem; }
+      .caps li span { color: var(--muted); font-size: 0.93rem; }
+
+      /* ---------- Sections ---------- */
+      section.block { padding: 52px 0 0; }
+      section.block h2 { font-size: clamp(1.45rem, 3vw, 1.9rem); font-weight: 800; letter-spacing: -0.015em; margin: 0 0 8px; }
+      section.block .intro { color: var(--muted); max-width: 44em; margin: 0 0 26px; }
+
+      .steps { list-style: none; counter-reset: step; margin: 0; padding: 0; display: grid; gap: 0; }
+      @media (min-width: 820px) { .steps { grid-template-columns: repeat(3, 1fr); gap: 28px; } }
+      .steps li { padding: 18px 0; border-top: 2px solid var(--line); }
+      .steps .n { font-size: 2rem; font-weight: 800; color: var(--brand); line-height: 1; display: block; margin-bottom: 8px; }
+      .steps b { display: block; font-size: 1.05rem; margin-bottom: 4px; }
+      .steps p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+      .pricing { display: grid; gap: 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); overflow: hidden; }
+      @media (min-width: 820px) { .pricing { grid-template-columns: 1fr 1fr; } }
+      .price-cell { padding: 26px 28px; }
+      .price-cell + .price-cell { border-top: 1px solid var(--line); }
+      @media (min-width: 820px) { .price-cell + .price-cell { border-top: 0; border-left: 1px solid var(--line); } }
+      .price-cell .tag { font-size: 0.82rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--brand); margin: 0 0 8px; }
+      .price-cell .value { font-size: 1.7rem; font-weight: 800; margin: 0 0 6px; letter-spacing: -0.01em; }
+      .price-cell p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+      footer { padding: 52px 0 30px; color: var(--muted); font-size: 0.9rem; }
+      footer .wrap { border-top: 1px solid var(--line); padding-top: 20px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <!-- HERO -->
+      <div class="wrap hero">
+        <h1>Um atendente de WhatsApp que responde, agenda e vende — <span class="hl">24 horas por dia</span>.</h1>
+        <p class="lead">Este é um demo interativo de atendente com IA para clínicas e pequenos negócios. Converse com ele como um cliente faria: peça preços, agende um horário, pergunte o endereço — ou peça para falar com uma pessoa.</p>
+        <ul class="hero-points">
+          <li>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#25d366"/><path d="M7.5 12.5l3 3 6-6.5" stroke="#0a3d24" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Responde em segundos, inclusive à noite, fins de semana e feriados
+          </li>
+          <li>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#25d366"/><path d="M7.5 12.5l3 3 6-6.5" stroke="#0a3d24" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Agenda horários e envia lembrete automático antes da consulta
+          </li>
+          <li>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#25d366"/><path d="M7.5 12.5l3 3 6-6.5" stroke="#0a3d24" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Transfere para um humano quando a conversa pede — sem travar o cliente
+          </li>
+        </ul>
+        <div class="cta-row">
+          <a class="btn" href="#demo">Testar a conversa</a>
+          <a class="btn ghost" href="#como-funciona">Como funciona</a>
+        </div>
+      </div>
+
+      <!-- DEMO -->
+      <div class="wrap demo" id="demo">
+        <div class="demo-grid">
+          <div class="phone-col">
+            <div class="phone" role="region" aria-label="Simulação de conversa no WhatsApp">
+              <div class="screen">
+                <div class="p-head">
+                  <div class="avatar" aria-hidden="true">OP</div>
+                  <div class="who">
+                    <div class="name">OdontoPrime</div>
+                    <div class="status" id="phoneStatus">online</div>
+                  </div>
+                  <button class="icon-btn" id="restartBtn" type="button" title="Reiniciar conversa" aria-label="Reiniciar conversa">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+                  </button>
+                </div>
+                <div class="chat" id="chat" aria-live="polite">
+                  <div class="day-pill">Hoje</div>
+                </div>
+                <div class="chips" id="chips"></div>
+                <div class="p-bar">
+                  <form id="sendForm">
+                    <input id="msgInput" type="text" placeholder="Mensagem" autocomplete="off" aria-label="Digite uma mensagem para o atendente" />
+                  </form>
+                  <button class="send" id="sendBtn" type="submit" form="sendForm" aria-label="Enviar mensagem">
+                    <svg width="21" height="21" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M3.4 20.4l17.8-7.5c.8-.35.8-1.45 0-1.8L3.4 3.6c-.66-.29-1.39.2-1.39.91L2 9.12c0 .5.37.93.87 1L17 12 2.87 13.88c-.5.07-.87.5-.87 1l.01 4.61c0 .72.73 1.2 1.39.91z"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <p class="phone-note">A OdontoPrime é uma clínica fictícia, criada só para esta demonstração. No seu negócio, o atendente usa os seus serviços, preços e horários.</p>
+          </div>
+
+          <div>
+            <div class="panel" aria-label="Painel do atendente">
+              <h2><span class="live-dot" aria-hidden="true"></span>Nos bastidores da conversa</h2>
+              <p class="sub">Enquanto você conversa ao lado, o atendente identifica a intenção de cada mensagem e decide a próxima ação — é isso que roda por trás do WhatsApp do seu negócio.</p>
+              <dl class="kv">
+                <dt>Intenção atual</dt><dd id="panelIntent">Aguardando primeira mensagem</dd>
+                <dt>Etapa do funil</dt><dd id="panelStage">—</dd>
+                <dt>Agendamento</dt><dd id="panelBooking">Nenhum em andamento</dd>
+              </dl>
+              <ul class="log" id="panelLog"></ul>
+            </div>
+
+            <div class="caps">
+              <h2>O que o atendente faz pelo seu negócio</h2>
+              <p>Ele cobre a conversa inteira que hoje toma o tempo da sua equipe — ou fica sem resposta.</p>
+              <ul>
+                <li>
+                  <b>Responde na hora, a qualquer hora</b>
+                  <span>Preço, endereço, horário de funcionamento e convênios, sem o cliente esperar a clínica abrir.</span>
+                </li>
+                <li>
+                  <b>Agenda de verdade</b>
+                  <span>Oferece os horários livres, confirma com o nome do cliente e manda lembrete antes — menos faltas, agenda mais cheia.</span>
+                </li>
+                <li>
+                  <b>Qualifica quem chega</b>
+                  <span>Entende o que a pessoa procura e já entrega a conversa organizada para a sua equipe.</span>
+                </li>
+                <li>
+                  <b>Sabe a hora de passar para um humano</b>
+                  <span>Reclamação, urgência ou assunto fora do roteiro: ele transfere e avisa a equipe, em vez de responder qualquer coisa.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COMO FUNCIONA -->
+      <section class="block wrap" id="como-funciona">
+        <h2>Do primeiro papo ao atendente no ar</h2>
+        <p class="intro">Você não precisa entender de tecnologia. O processo é uma conversa sobre o seu negócio, uma construção rápida e o atendente rodando no número que seus clientes já usam.</p>
+        <ol class="steps">
+          <li>
+            <span class="n">1</span>
+            <b>Conversa de diagnóstico</b>
+            <p>Mapeamos suas perguntas mais frequentes, serviços, preços, horários e o tom da sua marca. É daí que sai o roteiro do atendente.</p>
+          </li>
+          <li>
+            <span class="n">2</span>
+            <b>Construção e testes com você</b>
+            <p>Montamos o atendente, conectamos à sua agenda e você testa conversando com ele antes de qualquer cliente ver.</p>
+          </li>
+          <li>
+            <span class="n">3</span>
+            <b>No ar, com acompanhamento</b>
+            <p>O atendente passa a responder no seu WhatsApp. Ajustamos as respostas com base nas conversas reais dos primeiros dias.</p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- INVESTIMENTO -->
+      <section class="block wrap" id="investimento">
+        <h2>Investimento</h2>
+        <p class="intro">Preço fechado antes de começar, sem surpresa no meio do caminho.</p>
+        <div class="pricing">
+          <div class="price-cell">
+            <p class="tag">Implantação</p>
+            <p class="value">R$ 1.500 a R$ 3.000</p>
+            <p>Valor único, conforme o tamanho do roteiro e as integrações (agenda, planilhas, catálogo). Inclui construção, testes com você e entrada no ar.</p>
+          </div>
+          <div class="price-cell">
+            <p class="tag">Mensalidade</p>
+            <p class="value">Manutenção e evolução</p>
+            <p>Combinada conforme o volume de conversas: cobre hospedagem, monitoramento e ajustes contínuos nas respostas do atendente.</p>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <div class="wrap">
+          <span>Demo de atendente de WhatsApp com IA — Adenilson</span>
+          <span>Converse com o atendente acima e imagine ele no número da sua empresa.</span>
+        </div>
+      </footer>
+    </main>
+
+    <script>
+      (function () {
+        var chat = document.getElementById('chat');
+        var chipsWrap = document.getElementById('chips');
+        var input = document.getElementById('msgInput');
+        var form = document.getElementById('sendForm');
+        var statusEl = document.getElementById('phoneStatus');
+        var intentEl = document.getElementById('panelIntent');
+        var stageEl = document.getElementById('panelStage');
+        var bookingEl = document.getElementById('panelBooking');
+        var logEl = document.getElementById('panelLog');
+
+        var SERVICES = [
+          { name: 'Avaliação', price: 'grátis', detail: 'avaliação completa com plano de tratamento' },
+          { name: 'Limpeza', price: 'R$ 120', detail: 'profilaxia e polimento' },
+          { name: 'Clareamento', price: 'R$ 450', detail: 'clareamento a laser, sessão única' },
+          { name: 'Implante', price: 'a partir de R$ 1.890', detail: 'implante unitário com coroa' },
+          { name: 'Aparelho ortodôntico', price: 'R$ 180/mês', detail: 'instalação e manutenções mensais' }
+        ];
+        var TIMES = ['08:30', '10:00', '11:30', '14:00', '15:30', '17:00'];
+
+        var state = 'menu'; // menu | svc | day | time | name | done | human
+        var booking = {};
+        var lastDays = [];
+
+        function norm(s) {
+          return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        }
+        function nowTime() {
+          return new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+        }
+        function scrollChat() {
+          var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          chat.scrollTo({ top: chat.scrollHeight, behavior: reduce ? 'auto' : 'smooth' });
+        }
+        function setStatus(t) { statusEl.textContent = t; }
+
+        function addMsg(html, who, isUserText) {
+          var div = document.createElement('div');
+          div.className = 'msg ' + who;
+          var body = document.createElement('span');
+          if (isUserText) { body.textContent = html; } else { body.innerHTML = html; }
+          div.appendChild(body);
+          var meta = document.createElement('div');
+          meta.className = 'meta';
+          if (who === 'user') {
+            var ticks = document.createElement('span');
+            ticks.className = 'ticks';
+            ticks.textContent = '✓✓';
+            meta.appendChild(ticks);
+          }
+          var time = document.createElement('span');
+          time.className = 'time';
+          time.textContent = nowTime();
+          meta.appendChild(time);
+          div.appendChild(meta);
+          chat.appendChild(div);
+          scrollChat();
+          return div;
+        }
+
+        function setChips(list) {
+          chipsWrap.innerHTML = '';
+          (list || []).forEach(function (c) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'chip';
+            b.textContent = c.t;
+            b.addEventListener('click', function () {
+              addMsg(c.t, 'user', true);
+              handleChip(c.v);
+            });
+            chipsWrap.appendChild(b);
+          });
+        }
+
+        function botSay(html, chips, after) {
+          setStatus('digitando…');
+          var tp = document.createElement('div');
+          tp.className = 'msg bot typing';
+          tp.innerHTML = '<span></span><span></span><span></span>';
+          chat.appendChild(tp);
+          scrollChat();
+          var delay = Math.min(550 + html.length * 7, 1900);
+          setTimeout(function () {
+            tp.remove();
+            addMsg(html, 'bot', false);
+            setStatus('online');
+            setChips(chips || []);
+            if (after) after();
+          }, delay);
+        }
+
+        /* ---------- Painel ---------- */
+        function setPanel(intent, stage, logText) {
+          if (intent) intentEl.textContent = intent;
+          if (stage) stageEl.textContent = stage;
+          var b = [];
+          if (booking.service) b.push(booking.service.name);
+          if (booking.day) b.push(booking.day.short);
+          if (booking.time) b.push('às ' + booking.time);
+          bookingEl.textContent = b.length ? b.join(' · ') : 'Nenhum em andamento';
+          if (logText) {
+            var li = document.createElement('li');
+            li.innerHTML = '<b>' + nowTime() + '</b> — ' + logText;
+            logEl.insertBefore(li, logEl.firstChild);
+            while (logEl.children.length > 5) logEl.removeChild(logEl.lastChild);
+          }
+        }
+
+        /* ---------- Chips padrão ---------- */
+        function menuChips() {
+          return [
+            { t: 'Agendar uma consulta', v: 'intent:book' },
+            { t: 'Serviços e preços', v: 'intent:prices' },
+            { t: 'Horário de funcionamento', v: 'intent:hours' },
+            { t: 'Falar com uma pessoa', v: 'intent:human' }
+          ];
+        }
+        function serviceChips() {
+          var c = SERVICES.map(function (s, i) { return { t: s.name, v: 'svc:' + i }; });
+          c.push({ t: 'Cancelar', v: 'intent:menu' });
+          return c;
+        }
+
+        /* ---------- Intenções ---------- */
+        function intentMenu(prefix) {
+          state = 'menu';
+          setPanel('Navegação no menu', 'Início da conversa', 'Cliente voltou ao menu principal.');
+          botSay((prefix ? prefix + ' ' : '') + 'Posso te ajudar com estas opções:', menuChips());
+        }
+
+        function intentPrices() {
+          state = 'menu';
+          setPanel('Consulta de preços', 'Qualificação', 'Tabela de serviços enviada ao cliente.');
+          var lines = SERVICES.map(function (s) {
+            return '• <strong>' + s.name + '</strong> — ' + s.price + '<br><span style="opacity:.65;font-size:.85em">' + s.detail + '</span>';
+          }).join('<br>');
+          botSay('Aqui estão nossos serviços e valores:<br><br>' + lines + '<br><br>Quer agendar algum deles?', [
+            { t: 'Quero agendar', v: 'intent:book' },
+            { t: 'Vocês aceitam convênio?', v: 'intent:plans' },
+            { t: 'Outra dúvida', v: 'intent:menu' }
+          ]);
+        }
+
+        function intentHours() {
+          state = 'menu';
+          setPanel('Horário de funcionamento', 'Informação rápida', 'Horários da clínica enviados.');
+          botSay('Funcionamos de <strong>segunda a sexta, das 8h às 19h</strong>, e <strong>sábado, das 8h às 13h</strong>.<br><br>Mas por aqui você agenda a qualquer hora — inclusive agora. Quer ver os horários livres?', [
+            { t: 'Ver horários livres', v: 'intent:book' },
+            { t: 'Outra dúvida', v: 'intent:menu' }
+          ]);
+        }
+
+        function intentAddress() {
+          state = 'menu';
+          setPanel('Endereço e localização', 'Informação rápida', 'Endereço enviado ao cliente.');
+          botSay('Estamos na <strong>Av. Central, 500 — Centro</strong>, a duas quadras da praça principal. Tem estacionamento conveniado no local.<br><br>Quer agendar uma visita?', [
+            { t: 'Agendar', v: 'intent:book' },
+            { t: 'Outra dúvida', v: 'intent:menu' }
+          ]);
+        }
+
+        function intentPlans() {
+          state = 'menu';
+          setPanel('Convênios aceitos', 'Qualificação', 'Informações de convênio e pagamento enviadas.');
+          botSay('Aceitamos os <strong>principais convênios odontológicos</strong> e também particular, com parcelamento no cartão de crédito.<br><br>Se me disser qual é o seu convênio, confirmo a cobertura do procedimento que você procura.', [
+            { t: 'Agendar avaliação', v: 'intent:book' },
+            { t: 'Ver preços', v: 'intent:prices' },
+            { t: 'Falar com uma pessoa', v: 'intent:human' }
+          ]);
+        }
+
+        function intentHuman() {
+          state = 'human';
+          setPanel('Transferência para humano', 'Handoff', 'Conversa marcada para atendimento humano.');
+          botSay('Tudo bem! Já marquei esta conversa para a nossa equipe assumir.<br><br>O atendimento humano funciona de <strong>segunda a sexta, das 8h às 19h</strong>. Se estiver fora desse horário, pode deixar sua mensagem aqui que respondemos assim que abrirmos.<br><br>Enquanto isso, se quiser, já adianto um agendamento para você:', [
+            { t: 'Agendar mesmo assim', v: 'intent:book' },
+            { t: 'Ver preços', v: 'intent:prices' }
+          ]);
+        }
+
+        function fallback() {
+          setPanel('Intenção não identificada', 'Recuperação de conversa', 'Mensagem fora do roteiro — menu de ajuda reapresentado.');
+          botSay('Não entendi bem essa parte — me desculpe. Mas consigo te ajudar com <strong>agendamento</strong>, <strong>preços</strong>, <strong>horários</strong> e <strong>endereço</strong>. Ou, se preferir, te passo para uma pessoa da equipe:', menuChips());
+        }
+
+        /* ---------- Fluxo de agendamento ---------- */
+        function startBooking() {
+          state = 'svc';
+          booking = {};
+          setPanel('Intenção de agendar', 'Escolhendo o serviço', 'Fluxo de agendamento iniciado.');
+          botSay('Ótimo! Qual serviço você quer agendar?', serviceChips());
+        }
+
+        function pickService(s) {
+          booking.service = s;
+          state = 'day';
+          lastDays = nextDays();
+          setPanel('Serviço escolhido: ' + s.name, 'Escolhendo o dia', 'Serviço "' + s.name + '" selecionado.');
+          var chips = lastDays.map(function (d, i) { return { t: d.label, v: 'day:' + i }; });
+          chips.push({ t: 'Cancelar', v: 'intent:menu' });
+          botSay('<strong>' + s.name + '</strong> — boa escolha. Para qual dia você prefere?', chips);
+        }
+
+        function pickDay(d) {
+          booking.day = d;
+          state = 'time';
+          setPanel('Dia escolhido', 'Escolhendo o horário', 'Dia ' + d.short + ' selecionado.');
+          var chips = TIMES.map(function (t) { return { t: t, v: 'time:' + t }; });
+          chips.push({ t: 'Cancelar', v: 'intent:menu' });
+          botSay('Em <strong>' + d.full + '</strong>, estes são os horários livres:', chips);
+        }
+
+        function pickTime(t) {
+          booking.time = t;
+          state = 'name';
+          setPanel('Horário escolhido: ' + t, 'Coletando o nome', 'Horário ' + t + ' reservado temporariamente.');
+          setChips([]);
+          botSay('Perfeito: <strong>' + booking.service.name + '</strong>, ' + booking.day.short + ' às <strong>' + t + '</strong>.<br><br>Para confirmar, qual é o seu nome?');
+        }
+
+        function finishBooking(nameRaw) {
+          var name = nameRaw.trim().split(/\s+/)[0];
+          name = name.charAt(0).toUpperCase() + name.slice(1);
+          booking.name = name;
+          state = 'done';
+          setPanel('Agendamento confirmado', 'Concluído', 'Agendamento de ' + booking.service.name + ' confirmado para ' + name + '.');
+          botSay(
+            'Pronto, <strong>' + name + '</strong>! Agendamento confirmado:<br><br>' +
+            '• Serviço: <strong>' + booking.service.name + '</strong><br>' +
+            '• Quando: <strong>' + booking.day.full + ', às ' + booking.time + '</strong><br>' +
+            '• Onde: Av. Central, 500 — Centro<br><br>' +
+            'Você recebe um <strong>lembrete automático</strong> um dia antes e outro na manhã da consulta. Se precisar remarcar, é só chamar aqui mesmo.',
+            [
+              { t: 'Agendar outro horário', v: 'intent:book' },
+              { t: 'Falar com uma pessoa', v: 'intent:human' },
+              { t: 'Encerrar', v: 'intent:bye' }
+            ]
+          );
+        }
+
+        function nextDays() {
+          var out = [];
+          var base = new Date();
+          var i = 1;
+          while (out.length < 4 && i < 10) {
+            var dt = new Date(base);
+            dt.setDate(base.getDate() + i);
+            i++;
+            if (dt.getDay() === 0) continue; // domingo fechado
+            var wdShort = dt.toLocaleDateString('pt-BR', { weekday: 'short' }).replace('.', '');
+            var dm = dt.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
+            out.push({
+              label: (out.length === 0 ? 'Amanhã · ' : '') + wdShort + ' ' + dm,
+              short: wdShort + ' ' + dm,
+              full: dt.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' }),
+              dom: dt.getDate().toString(),
+              wd: norm(wdShort)
+            });
+          }
+          return out;
+        }
+
+        function findService(t) {
+          for (var i = 0; i < SERVICES.length; i++) {
+            if (t.indexOf(norm(SERVICES[i].name).split(' ')[0]) !== -1) return SERVICES[i];
+          }
+          if (t.indexOf('aparelho') !== -1 || t.indexOf('ortodont') !== -1) return SERVICES[4];
+          if (t.indexOf('implante') !== -1) return SERVICES[3];
+          return null;
+        }
+
+        /* ---------- Roteamento ---------- */
+        function handleChip(v) {
+          if (v.indexOf('svc:') === 0) { pickService(SERVICES[parseInt(v.slice(4), 10)]); return; }
+          if (v.indexOf('day:') === 0) { pickDay(lastDays[parseInt(v.slice(4), 10)]); return; }
+          if (v.indexOf('time:') === 0) { pickTime(v.slice(5)); return; }
+          var key = v.replace('intent:', '');
+          if (key === 'book') startBooking();
+          else if (key === 'prices') intentPrices();
+          else if (key === 'hours') intentHours();
+          else if (key === 'human') intentHuman();
+          else if (key === 'plans') intentPlans();
+          else if (key === 'menu') intentMenu();
+          else if (key === 'bye') {
+            state = 'menu';
+            setPanel('Conversa encerrada pelo cliente', 'Fim', 'Cliente encerrou a conversa.');
+            botSay('Foi um prazer! Se precisar de qualquer coisa, é só chamar aqui. Até logo!', menuChips());
+          }
+        }
+
+        function routeText(raw) {
+          var t = norm(raw);
+
+          if (state === 'name') { finishBooking(raw); return; }
+
+          if (state === 'svc') {
+            var s = findService(t);
+            if (s) { pickService(s); return; }
+          }
+          if (state === 'day') {
+            for (var i = 0; i < lastDays.length; i++) {
+              if (t.indexOf(lastDays[i].dom) !== -1 || t.indexOf(lastDays[i].wd) !== -1 || t.indexOf('amanha') !== -1 && i === 0) { pickDay(lastDays[i]); return; }
+            }
+          }
+          if (state === 'time') {
+            var m = t.match(/(\d{1,2})[:h](\d{2})?/);
+            if (m) {
+              var cand = m[1].padStart(2, '0') + ':' + (m[2] || '00');
+              if (TIMES.indexOf(cand) !== -1) { pickTime(cand); return; }
+              botSay('Esse horário não está livre nesse dia. Os disponíveis são estes:', TIMES.map(function (x) { return { t: x, v: 'time:' + x }; }));
+              return;
+            }
+          }
+          if (state === 'human') {
+            setPanel('Mensagem aguardando a equipe', 'Handoff', 'Cliente deixou mensagem para a equipe humana.');
+            botSay('Mensagem registrada! Nossa equipe responde em horário comercial. Enquanto isso, posso adiantar um agendamento ou mostrar os preços:', [
+              { t: 'Agendar', v: 'intent:book' },
+              { t: 'Ver preços', v: 'intent:prices' }
+            ]);
+            state = 'menu';
+            return;
+          }
+
+          if (/funcionamento|que horas|abre|fecha|horario de/.test(t)) return intentHours();
+          if (/endereco|onde fica|onde e|localiza|como chegar/.test(t)) return intentAddress();
+          if (/convenio|plano de saude|unimed|amil|sulamerica|bradesco/.test(t)) return intentPlans();
+          if (/humano|pessoa de verdade|atendente de verdade|recepcionista|falar com alguem|falar com voces/.test(t)) return intentHuman();
+          if (/agend|marcar|marca |consulta|horario|quero ir|avaliacao/.test(t)) return startBooking();
+          if (/preco|valor|quanto custa|quanto e|servico|tabela|orcamento/.test(t)) return intentPrices();
+          if (/obrigad|valeu|brigado/.test(t)) {
+            setPanel('Agradecimento', 'Fim de atendimento', 'Cliente agradeceu e encerrou.');
+            state = 'menu';
+            return botSay('Por nada! Precisando, é só chamar. Cuide bem desse sorriso!', menuChips());
+          }
+          if (/^(oi|ola|eae|opa|bom dia|boa tarde|boa noite)\b/.test(t)) return intentMenu('Olá!');
+          if (/tchau|ate mais|encerrar/.test(t)) {
+            state = 'menu';
+            return botSay('Até mais! Qualquer coisa, estou por aqui 24 horas.', menuChips());
+          }
+          var svc = findService(t);
+          if (svc && /quero|preciso|fazer|gostaria/.test(t)) { booking = {}; return pickService(svc); }
+          fallback();
+        }
+
+        /* ---------- Eventos ---------- */
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var v = input.value.trim();
+          if (!v) return;
+          input.value = '';
+          addMsg(v, 'user', true);
+          setChips([]);
+          routeText(v);
+        });
+
+        document.getElementById('restartBtn').addEventListener('click', function () {
+          chat.querySelectorAll('.msg').forEach(function (el) { el.remove(); });
+          state = 'menu';
+          booking = {};
+          logEl.innerHTML = '';
+          setPanel('Conversa reiniciada', 'Início da conversa', 'Conversa reiniciada pelo visitante.');
+          greet();
+        });
+
+        function greet() {
+          botSay('Olá! Sou a assistente virtual da <strong>OdontoPrime</strong> e atendo por aqui 24 horas.<br><br>Posso te passar preços, mostrar os horários livres e já deixar sua consulta agendada. Como posso ajudar?', menuChips());
+          setPanel('Saudação automática', 'Início da conversa', 'Atendente cumprimentou e apresentou o menu.');
+        }
+
+        greet();
+      })();
+    </script>
+  </body>
+</html>
