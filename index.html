@@ -1,0 +1,725 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Adenilson Martins — Automação com IA para pequenos negócios. Atendente de WhatsApp 24/7 que responde, agenda e não deixa venda escapar fora do horário." />
+    <link rel="icon" href="data:," />
+    <title>Adenilson Martins — Automação com IA para pequenos negócios</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f4f7f5;
+        --bg-soft: #eaf1ec;
+        --surface: #ffffff;
+        --surface-2: #eef3f0;
+        --ink: #0b1f35;
+        --ink-2: #3d5269;
+        --ink-3: #6b8098;
+        --line: #d9e2dc;
+        --navy: #0b1f35;
+        --navy-2: #10293f;
+        --green: #25d366;
+        --green-dark: #0e7a3d;
+        --green-soft: #dcf5e5;
+        --wa-bg: #075e54;
+        --chat-bg: #e7dfd3;
+        --bubble-in: #ffffff;
+        --bubble-out: #d9fdd3;
+        --shadow: 0 18px 40px rgba(11, 31, 53, 0.10);
+        --radius: 18px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #08131f;
+          --bg-soft: #0c1d2e;
+          --surface: #0e2133;
+          --surface-2: #122a40;
+          --ink: #eef4f8;
+          --ink-2: #b8c9d8;
+          --ink-3: #8499ad;
+          --line: #1e3a52;
+          --navy: #0e2133;
+          --navy-2: #122a40;
+          --green: #25d366;
+          --green-dark: #3be07c;
+          --green-soft: #123c28;
+          --chat-bg: #0b141a;
+          --bubble-in: #1f2c34;
+          --bubble-out: #005c4b;
+          --shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.6;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+        -webkit-font-smoothing: antialiased;
+      }
+      h1, h2, h3, .display { font-family: "Sora", "Manrope", sans-serif; line-height: 1.15; margin: 0; }
+      p { margin: 0; }
+      a { color: inherit; }
+      img, svg { display: block; }
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- Header ---------- */
+      header.site {
+        position: sticky; top: 0; z-index: 50;
+        background: color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+      .header-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; }
+      .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; min-height: 44px; }
+      .brand-mark {
+        width: 42px; height: 42px; border-radius: 12px; flex: none;
+        background: var(--navy); color: #fff;
+        display: grid; place-items: center; position: relative;
+        font-family: "Sora", sans-serif; font-weight: 800; font-size: 15px; letter-spacing: 0.02em;
+      }
+      .brand-mark::after {
+        content: ""; position: absolute; right: -4px; bottom: -4px;
+        width: 14px; height: 14px; border-radius: 50%;
+        background: var(--green); border: 3px solid var(--bg);
+      }
+      .brand-text { line-height: 1.2; }
+      .brand-text strong { font-family: "Sora", sans-serif; font-size: 15px; display: block; }
+      .brand-text span { font-size: 12px; color: var(--ink-3); font-weight: 600; }
+      nav.main { display: flex; gap: 4px; }
+      nav.main a {
+        text-decoration: none; font-weight: 700; font-size: 14px; color: var(--ink-2);
+        padding: 10px 12px; border-radius: 10px; min-height: 40px; display: inline-flex; align-items: center;
+      }
+      nav.main a:hover { color: var(--ink); background: var(--surface-2); }
+      .header-cta { display: inline-flex; }
+      @media (max-width: 760px) { nav.main { display: none; } }
+
+      /* ---------- Buttons ---------- */
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+        min-height: 48px; padding: 12px 22px; border-radius: 999px;
+        font-weight: 800; font-size: 15px; text-decoration: none; border: 0; cursor: pointer;
+        transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+      }
+      .btn svg { width: 19px; height: 19px; flex: none; }
+      .btn-wa { background: var(--green); color: #06281a; box-shadow: 0 10px 24px rgba(37, 211, 102, 0.35); }
+      .btn-wa:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(37, 211, 102, 0.42); }
+      .btn-ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--line); }
+      .btn-ghost:hover { border-color: var(--ink-3); }
+      .btn-sm { min-height: 42px; padding: 9px 18px; font-size: 14px; }
+      .btn-dark { background: var(--navy); color: #fff; }
+      @media (prefers-color-scheme: dark) { .btn-dark { background: #eef4f8; color: #0b1f35; } }
+
+      /* ---------- Hero ---------- */
+      .hero { padding: 64px 0 56px; }
+      .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 48px; align-items: center; }
+      @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; gap: 40px; } .hero { padding: 40px 0 44px; } }
+      .hero-tag {
+        display: inline-flex; align-items: center; gap: 8px;
+        background: var(--green-soft); color: var(--green-dark);
+        font-weight: 800; font-size: 13px; padding: 7px 14px; border-radius: 999px; margin-bottom: 20px;
+      }
+      .hero-tag .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+      .hero h1 { font-size: clamp(34px, 5.2vw, 54px); font-weight: 800; letter-spacing: -0.015em; }
+      .hero h1 .hl { color: var(--green-dark); }
+      @media (prefers-color-scheme: dark) { .hero h1 .hl { color: var(--green); } }
+      .hero .sub { margin-top: 18px; font-size: 18px; color: var(--ink-2); max-width: 34em; }
+      .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+      .hero-proof { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 30px; }
+      .hero-proof div { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: var(--ink-2); }
+      .hero-proof svg { width: 17px; height: 17px; color: var(--green-dark); flex: none; }
+      @media (prefers-color-scheme: dark) { .hero-proof svg { color: var(--green); } }
+
+      /* Phone mock */
+      .phone-scene { display: flex; justify-content: center; }
+      .phone {
+        width: min(340px, 92vw); border-radius: 34px; background: #111b21;
+        padding: 10px; box-shadow: var(--shadow);
+      }
+      .phone-screen { border-radius: 26px; overflow: hidden; background: var(--chat-bg); }
+      .wa-head { background: var(--wa-bg); color: #fff; padding: 12px 14px; display: flex; align-items: center; gap: 10px; }
+      .wa-avatar { width: 36px; height: 36px; border-radius: 50%; background: #fff; color: var(--wa-bg); display: grid; place-items: center; font-family: "Sora", sans-serif; font-weight: 800; font-size: 13px; flex: none; }
+      .wa-head strong { font-size: 14px; display: block; line-height: 1.25; }
+      .wa-head span { font-size: 11.5px; opacity: 0.85; }
+      .wa-body { padding: 14px 12px 16px; display: flex; flex-direction: column; gap: 8px; min-height: 300px; }
+      .msg { max-width: 82%; padding: 8px 11px 6px; border-radius: 10px; font-size: 13.5px; line-height: 1.45; box-shadow: 0 1px 1px rgba(0,0,0,0.08); }
+      .msg small { display: block; text-align: right; font-size: 10.5px; opacity: 0.55; margin-top: 2px; }
+      .msg.in { background: var(--bubble-in); align-self: flex-start; border-top-left-radius: 2px; color: var(--ink); }
+      @media (prefers-color-scheme: dark) { .msg.in { color: #eef4f8; } }
+      .msg.out { background: var(--bubble-out); align-self: flex-end; border-top-right-radius: 2px; color: var(--ink); }
+      @media (prefers-color-scheme: dark) { .msg.out { color: #eef4f8; } }
+      .msg .ticks { color: #53bdeb; font-weight: 700; }
+      .wa-note { text-align: center; font-size: 11.5px; color: var(--ink-3); margin-top: 12px; font-weight: 600; }
+
+      /* ---------- Sections ---------- */
+      section.block { padding: 64px 0; }
+      section.block.alt { background: var(--bg-soft); }
+      .sec-head { max-width: 640px; margin-bottom: 36px; }
+      .sec-head h2 { font-size: clamp(26px, 3.6vw, 36px); font-weight: 700; letter-spacing: -0.01em; }
+      .sec-head p { margin-top: 12px; color: var(--ink-2); font-size: 16.5px; }
+
+      .pain-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+      @media (max-width: 860px) { .pain-grid { grid-template-columns: 1fr; } }
+      .pain {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 24px;
+      }
+      .pain .n { font-family: "Sora", sans-serif; font-weight: 800; font-size: 13px; color: var(--green-dark); letter-spacing: 0.06em; }
+      @media (prefers-color-scheme: dark) { .pain .n { color: var(--green); } }
+      .pain h3 { font-size: 18px; margin: 10px 0 8px; }
+      .pain p { color: var(--ink-2); font-size: 15px; }
+
+      .feat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+      @media (max-width: 760px) { .feat-grid { grid-template-columns: 1fr; } }
+      .feat { display: flex; gap: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+      .feat .ic {
+        width: 46px; height: 46px; border-radius: 13px; flex: none;
+        background: var(--green-soft); color: var(--green-dark);
+        display: grid; place-items: center;
+      }
+      @media (prefers-color-scheme: dark) { .feat .ic { color: var(--green); } }
+      .feat .ic svg { width: 23px; height: 23px; }
+      .feat h3 { font-size: 16.5px; margin-bottom: 5px; }
+      .feat p { color: var(--ink-2); font-size: 14.5px; }
+
+      /* Demo / case */
+      .case {
+        background: var(--navy); color: #eef4f8; border-radius: 26px; overflow: hidden;
+        display: grid; grid-template-columns: 1fr 1fr;
+      }
+      @media (max-width: 860px) { .case { grid-template-columns: 1fr; } }
+      .case-text { padding: 40px; }
+      @media (max-width: 560px) { .case-text { padding: 28px 22px; } }
+      .case-text .label { font-size: 12.5px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--green); }
+      .case-text h3 { font-size: 26px; margin: 12px 0 12px; color: #fff; }
+      .case-text p { color: #b8c9d8; font-size: 15.5px; }
+      .case-list { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 11px; }
+      .case-list li { display: flex; gap: 10px; font-size: 15px; color: #e6eef5; }
+      .case-list svg { width: 19px; height: 19px; color: var(--green); flex: none; margin-top: 3px; }
+      .case-side {
+        background: var(--navy-2); padding: 40px; display: flex; flex-direction: column; justify-content: center; gap: 14px;
+      }
+      @media (max-width: 560px) { .case-side { padding: 28px 22px; } }
+      .flow-step { display: flex; align-items: center; gap: 14px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.09); border-radius: 14px; padding: 14px 16px; }
+      .flow-step .step-n { width: 30px; height: 30px; border-radius: 50%; background: var(--green); color: #06281a; font-family: "Sora", sans-serif; font-weight: 800; font-size: 14px; display: grid; place-items: center; flex: none; }
+      .flow-step strong { display: block; font-size: 14.5px; color: #fff; line-height: 1.3; }
+      .flow-step span { font-size: 13px; color: #9db2c5; }
+
+      /* Projects */
+      .proj-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+      @media (max-width: 900px) { .proj-grid { grid-template-columns: 1fr; } }
+      .proj { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; display: flex; flex-direction: column; }
+      .proj .tag { align-self: flex-start; font-size: 12px; font-weight: 800; padding: 5px 11px; border-radius: 999px; background: var(--surface-2); color: var(--ink-2); margin-bottom: 16px; }
+      .proj .tag.green { background: var(--green-soft); color: var(--green-dark); }
+      @media (prefers-color-scheme: dark) { .proj .tag.green { color: var(--green); } }
+      .proj h3 { font-size: 19px; margin-bottom: 8px; }
+      .proj p { color: var(--ink-2); font-size: 14.5px; flex: 1; }
+      .proj .meta { margin-top: 16px; font-size: 13px; font-weight: 700; color: var(--ink-3); }
+      .proj a.proj-link { margin-top: 12px; display: inline-flex; align-items: center; gap: 7px; font-weight: 800; font-size: 14.5px; color: var(--green-dark); text-decoration: none; min-height: 36px; }
+      @media (prefers-color-scheme: dark) { .proj a.proj-link { color: var(--green); } }
+      .proj a.proj-link svg { width: 16px; height: 16px; }
+      .proj a.proj-link:hover { text-decoration: underline; }
+
+      /* Steps */
+      .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; counter-reset: step; }
+      @media (max-width: 900px) { .steps { grid-template-columns: repeat(2, 1fr); } }
+      @media (max-width: 520px) { .steps { grid-template-columns: 1fr; } }
+      .step { padding: 6px 2px; }
+      .step .num { font-family: "Sora", sans-serif; font-size: 34px; font-weight: 800; color: var(--green); line-height: 1; }
+      .step h3 { font-size: 16.5px; margin: 12px 0 6px; }
+      .step p { color: var(--ink-2); font-size: 14.5px; }
+
+      /* Pricing */
+      .price-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 18px; align-items: stretch; }
+      @media (max-width: 860px) { .price-grid { grid-template-columns: 1fr; } }
+      .price-main { background: var(--navy); color: #eef4f8; border-radius: 26px; padding: 38px; }
+      @media (max-width: 560px) { .price-main { padding: 28px 22px; } }
+      .price-main .label { font-size: 12.5px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--green); }
+      .price-main .value { font-family: "Sora", sans-serif; font-size: clamp(30px, 4.4vw, 42px); font-weight: 800; color: #fff; margin: 14px 0 4px; line-height: 1.1; }
+      .price-main .value small { font-size: 16px; font-weight: 600; color: #b8c9d8; }
+      .price-main p { color: #b8c9d8; font-size: 15px; }
+      .price-main .btn { margin-top: 26px; }
+      .incl { background: var(--surface); border: 1px solid var(--line); border-radius: 26px; padding: 30px; }
+      .incl h3 { font-size: 17px; margin-bottom: 16px; }
+      .incl ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+      .incl li { display: flex; gap: 10px; font-size: 15px; color: var(--ink-2); }
+      .incl li strong { color: var(--ink); }
+      .incl svg { width: 19px; height: 19px; color: var(--green-dark); flex: none; margin-top: 3px; }
+      @media (prefers-color-scheme: dark) { .incl svg { color: var(--green); } }
+      .price-note { margin-top: 16px; font-size: 13.5px; color: var(--ink-3); }
+
+      /* About */
+      .about-grid { display: grid; grid-template-columns: auto 1fr; gap: 34px; align-items: start; }
+      @media (max-width: 700px) { .about-grid { grid-template-columns: 1fr; } }
+      .about-card { background: var(--navy); color: #fff; border-radius: 22px; padding: 28px; width: 280px; max-width: 100%; }
+      .about-card .mono {
+        width: 74px; height: 74px; border-radius: 20px; background: var(--green); color: #06281a;
+        display: grid; place-items: center; font-family: "Sora", sans-serif; font-weight: 800; font-size: 26px; margin-bottom: 18px; position: relative;
+      }
+      .about-card .mono::after { content: ""; position: absolute; right: -6px; bottom: 8px; border: 7px solid transparent; border-left-color: var(--green); border-bottom-color: var(--green); }
+      .about-card strong { font-family: "Sora", sans-serif; font-size: 19px; display: block; }
+      .about-card span { color: #b8c9d8; font-size: 14px; }
+      .about-card .links { display: flex; gap: 10px; margin-top: 20px; }
+      .about-card .links a {
+        display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 8px 14px;
+        border-radius: 999px; border: 1px solid rgba(255,255,255,0.25); color: #fff;
+        text-decoration: none; font-size: 13.5px; font-weight: 700;
+      }
+      .about-card .links a:hover { background: rgba(255,255,255,0.1); }
+      .about-card .links svg { width: 16px; height: 16px; }
+      .about-text h2 { font-size: clamp(26px, 3.6vw, 34px); font-weight: 700; margin-bottom: 14px; }
+      .about-text p { color: var(--ink-2); font-size: 16px; margin-bottom: 14px; max-width: 38em; }
+      .about-text p strong { color: var(--ink); }
+      .stack-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+      .stack-chips span { font-size: 13px; font-weight: 700; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 7px 13px; color: var(--ink-2); }
+
+      /* FAQ */
+      .faq { max-width: 760px; }
+      .faq details { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; margin-bottom: 12px; }
+      .faq summary { cursor: pointer; font-weight: 800; font-size: 15.5px; padding: 16px 20px; min-height: 52px; display: flex; align-items: center; list-style: none; }
+      .faq summary::-webkit-details-marker { display: none; }
+      .faq details p { padding: 0 20px 18px; color: var(--ink-2); font-size: 15px; }
+
+      /* Final CTA */
+      .final {
+        background: var(--navy); border-radius: 26px; padding: 52px 40px; text-align: center; color: #eef4f8;
+      }
+      @media (max-width: 560px) { .final { padding: 38px 22px; } }
+      .final h2 { color: #fff; font-size: clamp(26px, 4vw, 38px); font-weight: 800; max-width: 22em; margin: 0 auto; }
+      .final p { color: #b8c9d8; margin: 16px auto 0; max-width: 36em; font-size: 16.5px; }
+      .final .btn { margin-top: 28px; }
+      .final .phone-line { margin-top: 18px; font-size: 14px; color: #9db2c5; font-weight: 700; }
+
+      footer.site { padding: 34px 0 10px; }
+      .footer-in { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 24px; }
+      footer.site p { font-size: 13.5px; color: var(--ink-3); }
+      footer.site .f-links { display: flex; gap: 6px; }
+      footer.site .f-links a { font-size: 13.5px; font-weight: 700; color: var(--ink-2); text-decoration: none; padding: 8px 10px; min-height: 36px; display: inline-flex; align-items: center; }
+      footer.site .f-links a:hover { color: var(--ink); }
+
+      /* Floating WhatsApp */
+      .float-wa {
+        position: fixed; right: 18px; z-index: 60;
+        bottom: calc(18px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        width: 58px; height: 58px; border-radius: 50%;
+        background: var(--green); color: #06281a;
+        display: grid; place-items: center; text-decoration: none;
+        box-shadow: 0 12px 28px rgba(14, 122, 61, 0.4);
+      }
+      .float-wa svg { width: 30px; height: 30px; }
+      .float-wa:hover { transform: translateY(-2px); }
+
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .btn, .float-wa { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site">
+      <div class="wrap header-in">
+        <a class="brand" href="#topo" aria-label="Adenilson Martins — início">
+          <span class="brand-mark">AM</span>
+          <span class="brand-text">
+            <strong>Adenilson Martins</strong>
+            <span>Automação com IA</span>
+          </span>
+        </a>
+        <nav class="main" aria-label="Navegação principal">
+          <a href="#servico">O serviço</a>
+          <a href="#demo">Demo</a>
+          <a href="#projetos">Projetos</a>
+          <a href="#preco">Investimento</a>
+          <a href="#sobre">Sobre</a>
+        </nav>
+        <span class="header-cta">
+          <a class="btn btn-wa btn-sm" href="https://wa.me/556293275360?text=Ol%C3%A1%2C%20Adenilson!%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20saber%20mais%20sobre%20o%20atendente%20de%20WhatsApp%20com%20IA." target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24a8.2 8.2 0 0 1 8.24 8.24c0 4.54-3.69 8.24-8.24 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.81-1.95-.21-.51-.43-.44-.59-.45h-.5c-.17 0-.45.06-.68.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.81-1.18.35-.58.35-1.07.25-1.18-.1-.1-.23-.16-.48-.29z"/></svg>
+            Chamar no WhatsApp
+          </a>
+        </span>
+      </div>
+    </header>
+
+    <main id="topo">
+      <!-- HERO -->
+      <section class="hero">
+        <div class="wrap hero-grid">
+          <div>
+            <span class="hero-tag"><span class="dot"></span> Atendente de WhatsApp com IA para pequenos negócios</span>
+            <h1>Seu WhatsApp atendendo <span class="hl">24/7</span>, sem perder venda fora do horário</h1>
+            <p class="sub">Eu construo um atendente com inteligência artificial que responde seus clientes na hora, tira dúvidas, agenda horários e passa pra você só o que precisa de humano. Seu negócio vendendo enquanto você dorme, trabalha ou descansa.</p>
+            <div class="hero-actions">
+              <a class="btn btn-wa" href="https://wa.me/556293275360?text=Ol%C3%A1%2C%20Adenilson!%20Quero%20um%20atendente%20de%20WhatsApp%20com%20IA%20pro%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24a8.2 8.2 0 0 1 8.24 8.24c0 4.54-3.69 8.24-8.24 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.81-1.95-.21-.51-.43-.44-.59-.45h-.5c-.17 0-.45.06-.68.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.81-1.18.35-.58.35-1.07.25-1.18-.1-.1-.23-.16-.48-.29z"/></svg>
+                Quero meu atendente
+              </a>
+              <a class="btn btn-ghost" href="#demo">Ver o demo funcionando</a>
+            </div>
+            <div class="hero-proof">
+              <div>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                Resposta em segundos, dia e noite
+              </div>
+              <div>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                Agenda e confirma horários sozinho
+              </div>
+              <div>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                Você entra só quando é caso de humano
+              </div>
+            </div>
+          </div>
+
+          <div class="phone-scene" aria-hidden="true">
+            <div>
+              <div class="phone">
+                <div class="phone-screen">
+                  <div class="wa-head">
+                    <span class="wa-avatar">OP</span>
+                    <div>
+                      <strong>OdontoPrime</strong>
+                      <span>online agora</span>
+                    </div>
+                  </div>
+                  <div class="wa-body">
+                    <div class="msg in">Oi! Vocês fazem limpeza? Quanto custa?<small>21:47</small></div>
+                    <div class="msg out">Olá! Fazemos sim 😊 A limpeza custa R$ 150 e leva cerca de 40 minutos. Quer que eu agende um horário pra você?<small>21:47 <span class="ticks">✓✓</span></small></div>
+                    <div class="msg in">Quero! Amanhã às 10h pode ser?<small>21:48</small></div>
+                    <div class="msg out">Perfeito! Amanhã às 10h está livre. Só preciso do seu nome pra confirmar.<small>21:48 <span class="ticks">✓✓</span></small></div>
+                    <div class="msg in">Marina Costa<small>21:48</small></div>
+                    <div class="msg out">Agendado, Marina! Limpeza amanhã às 10h. Te mando um lembrete 1h antes. Até lá!<small>21:48 <span class="ticks">✓✓</span></small></div>
+                  </div>
+                </div>
+              </div>
+              <p class="wa-note">Conversa do demo OdontoPrime — cliente atendida às 21h47, fora do horário comercial.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DOR -->
+      <section class="block alt">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <h2>O problema não é falta de cliente. É cliente sem resposta.</h2>
+            <p>A maioria das mensagens chega quando você não pode atender: à noite, no fim de semana, no meio de outro atendimento. E cliente que espera, compra do concorrente.</p>
+          </div>
+          <div class="pain-grid">
+            <article class="pain reveal">
+              <span class="n">01</span>
+              <h3>Mensagem das 22h, resposta às 9h</h3>
+              <p>Quando você responde no dia seguinte, o cliente já agendou em outro lugar — ou desistiu. A venda morre no silêncio.</p>
+            </article>
+            <article class="pain reveal">
+              <span class="n">02</span>
+              <h3>As mesmas perguntas, o dia inteiro</h3>
+              <p>Preço, horário, endereço, convênio, forma de pagamento. Você perde horas respondendo o que um atendente treinado responderia em segundos.</p>
+            </article>
+            <article class="pain reveal">
+              <span class="n">03</span>
+              <h3>Agendamento na base do vai-e-volta</h3>
+              <p>“Tem horário quinta?” “Às 14h não, e às 16h?” — cinco mensagens pra fechar um horário que podia se resolver em uma conversa só.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SERVIÇO -->
+      <section class="block" id="servico">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <h2>O que o atendente faz pelo seu negócio</h2>
+            <p>Ele é treinado com as informações da sua empresa — seus serviços, preços, horários e regras — e atende no seu número de WhatsApp, com a sua linguagem.</p>
+          </div>
+          <div class="feat-grid">
+            <article class="feat reveal">
+              <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span>
+              <div>
+                <h3>Atende 24 horas, 7 dias por semana</h3>
+                <p>Nenhuma mensagem fica sem resposta — madrugada, domingo e feriado inclusos. O cliente é acolhido na hora em que procura.</p>
+              </div>
+            </article>
+            <article class="feat reveal">
+              <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></span>
+              <div>
+                <h3>Agenda, confirma e lembra</h3>
+                <p>Mostra os horários livres, marca o atendimento, pede os dados do cliente e envia lembrete antes — menos falta, menos furo na agenda.</p>
+              </div>
+            </article>
+            <article class="feat reveal">
+              <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z"/></svg></span>
+              <div>
+                <h3>Responde dúvidas em texto livre</h3>
+                <p>Preço, endereço, convênio, pagamento: o cliente pergunta do jeito dele e o atendente entende e responde certo, sem menu robótico.</p>
+              </div>
+            </article>
+            <article class="feat reveal">
+              <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></span>
+              <div>
+                <h3>Passa pra humano na hora certa</h3>
+                <p>Reclamação, caso delicado ou pedido fora do roteiro? O atendente reconhece e transfere pra você com o resumo da conversa.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- DEMO / CASE -->
+      <section class="block alt" id="demo">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <h2>Não é promessa: é um demo que você pode testar</h2>
+            <p>Montei um atendente completo para uma clínica odontológica fictícia, a OdontoPrime, pra você ver exatamente o que seu cliente vai experimentar.</p>
+          </div>
+          <div class="case reveal">
+            <div class="case-text">
+              <span class="label">Case demonstrativo</span>
+              <h3>OdontoPrime — clínica odontológica</h3>
+              <p>Um fluxo de agendamento inteiro acontece dentro da conversa, sem o cliente sair do WhatsApp e sem ninguém da equipe online.</p>
+              <ul class="case-list">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Agendamento completo: serviço → dia → horário → nome → confirmação com lembrete</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Perguntas livres sobre preço, horário de funcionamento, endereço e convênio</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Transferência para atendente humano quando o caso pede</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Painel de bastidores mostrando intenção, etapa do funil e decisões do atendente</li>
+              </ul>
+            </div>
+            <div class="case-side" aria-label="Fluxo do agendamento no demo">
+              <div class="flow-step"><span class="step-n">1</span><div><strong>Cliente pede um serviço</strong><span>“Quero fazer uma limpeza”</span></div></div>
+              <div class="flow-step"><span class="step-n">2</span><div><strong>Atendente oferece dias e horários livres</strong><span>Só os horários reais da agenda</span></div></div>
+              <div class="flow-step"><span class="step-n">3</span><div><strong>Cliente escolhe e informa o nome</strong><span>Sem formulário, sem sair da conversa</span></div></div>
+              <div class="flow-step"><span class="step-n">4</span><div><strong>Confirmação + lembrete automático</strong><span>Agendamento fechado em menos de 1 minuto</span></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROJETOS -->
+      <section class="block" id="projetos">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <h2>Outros projetos</h2>
+            <p>Além de automação para clientes, construo ferramentas próprias — código aberto, testado e publicado.</p>
+          </div>
+          <div class="proj-grid">
+            <article class="proj reveal">
+              <span class="tag green">Produto principal</span>
+              <h3>Atendente de WhatsApp com IA</h3>
+              <p>Atendente conversacional que responde dúvidas em texto livre, agenda atendimentos com confirmação e lembrete, e transfere para humano com contexto. Demonstrado no case OdontoPrime.</p>
+              <p class="meta">WhatsApp · IA conversacional · Agendamento</p>
+              <a class="proj-link" href="#demo">Ver o case
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+            </article>
+            <article class="proj reveal">
+              <span class="tag">Open source</span>
+              <h3>fftrace</h3>
+              <p>Ferramenta de linha de comando que lê traces de agentes de IA (Anthropic e OpenAI) e mostra custo por etapa, latência, chamadas de ferramenta e detecção de loops — com exportação OpenTelemetry.</p>
+              <p class="meta">Python · 40 testes automatizados · CI verde no GitHub</p>
+              <a class="proj-link" href="https://github.com/AdenilsonMartins/fftrace" target="_blank" rel="noopener">Ver no GitHub
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+              </a>
+            </article>
+            <article class="proj reveal">
+              <span class="tag">Projeto autoral</span>
+              <h3>Monitor / Cerrado Aberto</h3>
+              <p>Projeto de monitoramento construído com vibecoding — desenvolvimento dirigido por IA, do conceito ao produto funcionando. Mostra na prática o método que uso nos projetos de clientes.</p>
+              <p class="meta">Vibecoding · IA aplicada · Produto completo</p>
+              <a class="proj-link" href="https://github.com/AdenilsonMartins" target="_blank" rel="noopener">Ver perfil no GitHub
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- COMO FUNCIONA -->
+      <section class="block alt">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <h2>Como funciona, do primeiro papo ao atendente no ar</h2>
+          </div>
+          <div class="steps">
+            <div class="step reveal">
+              <span class="num">1</span>
+              <h3>Conversa de diagnóstico</h3>
+              <p>Você me conta como atende hoje: serviços, preços, horários e as perguntas que mais se repetem.</p>
+            </div>
+            <div class="step reveal">
+              <span class="num">2</span>
+              <h3>Construção e treino</h3>
+              <p>Monto o atendente com as informações do seu negócio e o tom de voz da sua marca.</p>
+            </div>
+            <div class="step reveal">
+              <span class="num">3</span>
+              <h3>Você testa e aprova</h3>
+              <p>Você conversa com ele como se fosse cliente, pede ajustes e só vai ao ar quando estiver do seu jeito.</p>
+            </div>
+            <div class="step reveal">
+              <span class="num">4</span>
+              <h3>No ar, com acompanhamento</h3>
+              <p>Atendente rodando no seu número, com ajustes e melhorias contínuas na mensalidade.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PREÇO -->
+      <section class="block" id="preco">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <h2>Investimento</h2>
+            <p>Sem agência, sem intermediário: você fala direto com quem constrói.</p>
+          </div>
+          <div class="price-grid">
+            <div class="price-main reveal">
+              <span class="label">Implantação do atendente</span>
+              <p class="value">R$ 1.500 – 3.000 <small>projeto único</small></p>
+              <p>O valor exato depende do tamanho do seu catálogo de serviços e das integrações que você precisa. Você recebe o orçamento fechado antes de começar — sem surpresa.</p>
+              <p style="margin-top:14px;">+ mensalidade de manutenção e melhorias, combinada no orçamento.</p>
+              <a class="btn btn-wa" href="https://wa.me/556293275360?text=Ol%C3%A1%2C%20Adenilson!%20Quero%20um%20or%C3%A7amento%20do%20atendente%20de%20WhatsApp%20com%20IA%20pro%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24a8.2 8.2 0 0 1 8.24 8.24c0 4.54-3.69 8.24-8.24 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.81-1.95-.21-.51-.43-.44-.59-.45h-.5c-.17 0-.45.06-.68.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.81-1.18.35-.58.35-1.07.25-1.18-.1-.1-.23-.16-.48-.29z"/></svg>
+                Pedir meu orçamento
+              </a>
+            </div>
+            <div class="incl reveal">
+              <h3>O que está incluído</h3>
+              <ul>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Atendente treinado</strong> com seus serviços, preços e regras</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Agendamento completo</strong> com confirmação e lembrete</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Respostas em texto livre</strong> pras dúvidas mais comuns</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Transferência pra humano</strong> com resumo da conversa</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Rodada de testes com você</strong> antes de ir ao ar</span></li>
+              </ul>
+            </div>
+          </div>
+          <p class="price-note">Clínicas, salões, oficinas, lojas e prestadores de serviço que atendem pelo WhatsApp são os que mais aproveitam. Se o seu negócio agenda ou responde orçamento pelo WhatsApp, ele serve pra você.</p>
+        </div>
+      </section>
+
+      <!-- SOBRE -->
+      <section class="block alt" id="sobre">
+        <div class="wrap about-grid">
+          <aside class="about-card reveal">
+            <div class="mono" aria-hidden="true">AM</div>
+            <strong>Adenilson Martins</strong>
+            <span>Automação com IA para pequenos negócios</span>
+            <div class="links">
+              <a href="https://github.com/AdenilsonMartins" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                GitHub
+              </a>
+              <a href="https://wa.me/556293275360" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24a8.2 8.2 0 0 1 8.24 8.24c0 4.54-3.69 8.24-8.24 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.81-1.95-.21-.51-.43-.44-.59-.45h-.5c-.17 0-.45.06-.68.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.81-1.18.35-.58.35-1.07.25-1.18-.1-.1-.23-.16-.48-.29z"/></svg>
+                WhatsApp
+              </a>
+            </div>
+          </aside>
+          <div class="about-text reveal">
+            <h2>Quem vai construir seu atendente</h2>
+            <p>Sou desenvolvedor e trabalho com <strong>inteligência artificial aplicada a negócios reais</strong>. Construo com vibecoding — desenvolvimento dirigido por IA — o que me permite entregar em dias o que uma agência levaria semanas, sem o custo dela.</p>
+            <p>Meu projeto open source <strong>fftrace</strong>, uma ferramenta para inspecionar custo e comportamento de agentes de IA, está publicado no GitHub com testes automatizados e integração contínua. É o mesmo rigor que aplico no seu atendente: funciona, é testado e você vê antes de pagar a entrega final.</p>
+            <p>Você fala direto comigo do início ao fim. Nada de gerente de contas, nada de repasse: quem vende é quem constrói.</p>
+            <div class="stack-chips" aria-label="Tecnologias e especialidades">
+              <span>Agentes de IA</span>
+              <span>Automação de WhatsApp</span>
+              <span>Python</span>
+              <span>OpenAI · Anthropic</span>
+              <span>OpenTelemetry</span>
+              <span>Vibecoding</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="block">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <h2>Perguntas frequentes</h2>
+          </div>
+          <div class="faq reveal">
+            <details>
+              <summary>Preciso trocar meu número de WhatsApp?</summary>
+              <p>Não. O atendente roda no número que seus clientes já conhecem. A gente configura tudo sem você perder conversas nem contatos.</p>
+            </details>
+            <details>
+              <summary>E se o cliente quiser falar com uma pessoa?</summary>
+              <p>O atendente percebe e transfere na hora, já te passando o resumo do que foi conversado. Você entra só onde humano faz diferença.</p>
+            </details>
+            <details>
+              <summary>Ele responde com as minhas informações ou inventa?</summary>
+              <p>Ele é treinado com os dados do seu negócio: serviços, preços, horários e regras que você aprovar. Antes de ir ao ar, você testa e valida cada resposta.</p>
+            </details>
+            <details>
+              <summary>Quanto tempo até estar no ar?</summary>
+              <p>Depende do tamanho do seu catálogo e das integrações, e o prazo fechado entra no orçamento antes de começar. Projetos desse tipo são entregues em dias, não meses — você aprova cada etapa.</p>
+            </details>
+            <details>
+              <summary>Pra que tipo de negócio funciona?</summary>
+              <p>Qualquer negócio que atende, agenda ou passa orçamento pelo WhatsApp: clínicas, salões e barbearias, oficinas, lojas, prestadores de serviço e profissionais liberais.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA FINAL -->
+      <section class="block" style="padding-top: 0;">
+        <div class="wrap">
+          <div class="final reveal">
+            <h2>Quantas vendas você perdeu essa semana por mensagem sem resposta?</h2>
+            <p>Me chama no WhatsApp, me conta como você atende hoje e eu te digo exatamente o que o atendente resolveria no seu negócio — sem compromisso.</p>
+            <a class="btn btn-wa" href="https://wa.me/556293275360?text=Ol%C3%A1%2C%20Adenilson!%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20conversar%20sobre%20um%20atendente%20de%20WhatsApp%20com%20IA%20pro%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24a8.2 8.2 0 0 1 8.24 8.24c0 4.54-3.69 8.24-8.24 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.81-1.95-.21-.51-.43-.44-.59-.45h-.5c-.17 0-.45.06-.68.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.81-1.18.35-.58.35-1.07.25-1.18-.1-.1-.23-.16-.48-.29z"/></svg>
+              Chamar no WhatsApp
+            </a>
+            <p class="phone-line">+55 62 9327-5360 · Respondo pessoalmente</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site">
+      <div class="wrap footer-in">
+        <p>© 2026 Adenilson Martins — Automação com IA para pequenos negócios</p>
+        <div class="f-links">
+          <a href="https://github.com/AdenilsonMartins" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://wa.me/556293275360" target="_blank" rel="noopener">WhatsApp</a>
+          <a href="#topo">Voltar ao topo</a>
+        </div>
+      </div>
+    </footer>
+
+    <a class="float-wa" href="https://wa.me/556293275360?text=Ol%C3%A1%2C%20Adenilson!%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20saber%20mais%20sobre%20o%20atendente%20de%20WhatsApp%20com%20IA." target="_blank" rel="noopener" aria-label="Chamar no WhatsApp">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24a8.2 8.2 0 0 1 8.24 8.24c0 4.54-3.69 8.24-8.24 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.81-1.95-.21-.51-.43-.44-.59-.45h-.5c-.17 0-.45.06-.68.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.81-1.18.35-.58.35-1.07.25-1.18-.1-.1-.23-.16-.48-.29z"/></svg>
+    </a>
+
+    <script>
+      (function () {
+        var els = document.querySelectorAll(".reveal");
+        if (!("IntersectionObserver" in window)) {
+          els.forEach(function (el) { el.classList.add("in"); });
+          return;
+        }
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) {
+              e.target.classList.add("in");
+              io.unobserve(e.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        els.forEach(function (el) { io.observe(el); });
+      })();
+    </script>
+  </body>
+</html>
